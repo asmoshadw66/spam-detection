@@ -1,0 +1,37 @@
+version: '3.9'
+
+networks:
+  mailnet:
+    driver: bridge
+
+services:
+
+  dns:
+    build: ./dns
+    container_name: dns
+    networks:
+      - mailnet
+
+  mail1:
+    build: ./mail-server1
+    container_name: mail-server1
+    depends_on:
+      - dns
+    networks:
+      - mailnet
+
+  mail2:
+    build: ./mail-server2
+    container_name: mail-server2
+    depends_on:
+      - dns
+    networks:
+      - mailnet
+
+  webmail:
+    image: roundcube/roundcubemail
+    container_name: webmail
+    ports:
+      - "8080:80"
+    networks:
+      - mailnet

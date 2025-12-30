@@ -1,0 +1,16 @@
+$TTL 604800
+@   IN  SOA ns.spam.local. admin.spam.local. (
+        2025010101
+        604800
+        86400
+        2419200
+        604800 )
+
+@       IN  NS  ns.spam.local.
+
+ns      IN  A   172.20.0.2
+mail1   IN  A   172.20.0.3
+mail2   IN  A   172.20.0.4
+
+@       IN  MX  10 mail1.spam.local.
+@       IN  MX  20 mail2.spam.local.
